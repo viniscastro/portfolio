@@ -34,7 +34,7 @@ export function Contact() {
         <Reveal>
           <div
             onPointerMove={trackSpotlight}
-            className="card spotlight relative overflow-hidden px-6 py-14 text-center sm:px-12 md:py-20"
+            className="card spotlight relative overflow-hidden px-5 py-12 text-center sm:px-12 sm:py-14 md:py-20"
           >
             <div
               aria-hidden

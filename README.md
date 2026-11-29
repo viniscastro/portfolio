@@ -48,7 +48,7 @@ O site é organizado em seis seções, acessíveis por um menu flutuante no topo
 * 🔤 **Tipografia:** Bricolage Grotesque nos títulos, Inter no texto e JetBrains Mono na janela de código.
 * ✨ **Efeitos:** botões com gradiente e reflexo no hover, brilho roxo que acompanha o mouse, grade sutil no fundo do hero e revelação de seções ao rolar.
 * ♿ **Acessibilidade:** foco visível na navegação por teclado e animações desativadas para quem usa `prefers-reduced-motion`.
-* 📱 **Responsividade:** layout adaptável para desktop e mobile, com menu em tela cheia em telas menores.
+* 📱 **Responsividade:** layout testado de 320 px a desktop, com menu em tela cheia em celulares e tablets e janela de código que reorganiza as linhas em telas estreitas, sem rolagem horizontal.
 * 🪄 **Favicon:** gerado em SVG com o logotipo "VC." (texto branco e ponto roxo sobre fundo escuro).
 
 ---

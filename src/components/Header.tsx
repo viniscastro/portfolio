@@ -53,10 +53,10 @@ export function Header() {
           <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-accent to-accent-dark text-sm text-white shadow-[0_6px_18px_-6px_rgba(168,85,247,0.8)] transition-transform duration-300 group-hover:rotate-[-6deg]">
             VC
           </span>
-          <span className="hidden sm:inline">Vinícius Castro</span>
+          <span className="hidden whitespace-nowrap sm:inline">Vinícius Castro</span>
         </a>
 
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-1 lg:flex">
           {links.map((link) => {
             const isActive = active === link.id
             return (
@@ -75,13 +75,13 @@ export function Header() {
           })}
         </ul>
 
-        <a href="#contato" className="btn btn-primary btn-sm hidden md:inline-flex">
+        <a href="#contato" className="btn btn-primary btn-sm hidden lg:inline-flex">
           Fale comigo
         </a>
 
         <button
           type="button"
-          className="flex cursor-pointer flex-col gap-[5px] rounded-md border-none bg-transparent p-2 md:hidden"
+          className="flex cursor-pointer flex-col gap-[5px] rounded-md border-none bg-transparent p-2 lg:hidden"
           onClick={() => setOpen((value) => !value)}
           aria-expanded={open}
           aria-controls="menu-mobile"
@@ -109,7 +109,7 @@ export function Header() {
 
       <div
         id="menu-mobile"
-        className={`fixed inset-0 top-0 -z-10 bg-bg/95 backdrop-blur-xl transition-opacity duration-300 md:hidden ${
+        className={`fixed inset-0 top-0 -z-10 bg-bg/95 backdrop-blur-xl transition-opacity duration-300 lg:hidden ${
           open ? 'opacity-100' : 'pointer-events-none opacity-0'
         }`}
       >

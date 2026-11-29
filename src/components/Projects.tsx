@@ -20,7 +20,7 @@ export function Projects() {
               <article
                 onPointerMove={trackSpotlight}
                 className={`card spotlight group flex h-full flex-col transition-transform duration-300 hover:-translate-y-1 ${
-                  featured ? 'p-8' : 'p-7'
+                  featured ? 'p-6 sm:p-8' : 'p-6 sm:p-7'
                 }`}
               >
                 <div className="mb-5 flex items-center justify-between gap-3">

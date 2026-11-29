@@ -10,10 +10,27 @@ const P = 'text-fg' // propriedade
 const S = 'text-[#7ee2b8]' // string
 const C = 'text-muted' // pontuação
 
-const lines: Token[][] = [
+const head: Token[][] = [
   [{ t: 'const ', c: K }, { t: 'vinicius', c: P }, { t: ' = {', c: C }],
   [{ t: '  cargo', c: P }, { t: ': ', c: C }, { t: "'Desenvolvedor de Software'", c: S }, { t: ',', c: C }],
   [{ t: '  formacao', c: P }, { t: ': ', c: C }, { t: "'ADS — IFPE, 5º período'", c: S }, { t: ',', c: C }],
+]
+
+const interesse: Token[] = [
+  { t: '  interesse', c: P },
+  { t: ': ', c: C },
+  { t: "'IA aplicada ao desenvolvimento'", c: S },
+  { t: ',', c: C },
+]
+
+const close: Token[][] = [
+  [{ t: '  disponivel', c: P }, { t: ': ', c: C }, { t: 'true', c: K }, { t: ',', c: C }],
+  [{ t: '}', c: C }],
+]
+
+// Telas largas: stack em uma linha
+const wideLines: Token[][] = [
+  ...head,
   [
     { t: '  stack', c: P },
     { t: ': [', c: C },
@@ -26,15 +43,42 @@ const lines: Token[][] = [
     { t: "'React'", c: S },
     { t: '],', c: C },
   ],
-  [{ t: '  interesse', c: P }, { t: ': ', c: C }, { t: "'IA aplicada ao desenvolvimento'", c: S }, { t: ',', c: C }],
-  [{ t: '  disponivel', c: P }, { t: ': ', c: C }, { t: 'true', c: K }, { t: ',', c: C }],
-  [{ t: '}', c: C }],
+  interesse,
+  ...close,
 ]
 
-const total = lines.reduce((sum, line) => sum + line.reduce((s, tok) => s + tok.t.length, 0) + 1, 0)
+// Celular: stack quebrada em várias linhas para caber sem rolagem
+const compactLines: Token[][] = [
+  ...head,
+  [{ t: '  stack', c: P }, { t: ': [', c: C }],
+  [{ t: "    'Python'", c: S }, { t: ', ', c: C }, { t: "'Java'", c: S }, { t: ',', c: C }],
+  [{ t: "    'TypeScript'", c: S }, { t: ', ', c: C }, { t: "'React'", c: S }, { t: ',', c: C }],
+  [{ t: '  ],', c: C }],
+  [{ t: '  interesse', c: P }, { t: ':', c: C }],
+  [{ t: "    'IA aplicada ao desenvolvimento'", c: S }, { t: ',', c: C }],
+  ...close,
+]
+
+const countChars = (lines: Token[][]) =>
+  lines.reduce((sum, line) => sum + line.reduce((s, tok) => s + tok.t.length, 0) + 1, 0)
+
+function useIsWide() {
+  const query = '(min-width: 640px)'
+  const [wide, setWide] = useState(() => typeof window === 'undefined' || window.matchMedia(query).matches)
+  useEffect(() => {
+    const mq = window.matchMedia(query)
+    const onChange = () => setWide(mq.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
+  return wide
+}
 
 function CodeWindow() {
   const reduced = usePrefersReducedMotion()
+  const wide = useIsWide()
+  const lines = wide ? wideLines : compactLines
+  const total = countChars(lines)
   const [count, setCount] = useState(reduced ? total : 0)
 
   useEffect(() => {
@@ -46,7 +90,7 @@ function CodeWindow() {
     const delay = count === 0 ? 900 : 10 + Math.random() * 16
     const id = window.setTimeout(() => setCount((value) => Math.min(value + 1, total)), delay)
     return () => window.clearTimeout(id)
-  }, [count, reduced])
+  }, [count, reduced, total])
 
   let remaining = count
   const done = count >= total
@@ -60,7 +104,7 @@ function CodeWindow() {
         <span className="ml-3 font-mono text-xs text-muted">vinicius.ts</span>
       </div>
       <pre
-        className="overflow-x-auto px-5 py-5 font-mono text-[0.78rem] leading-7 sm:text-[0.85rem] lg:text-[0.8rem] xl:text-[0.85rem]"
+        className="overflow-hidden px-3 py-5 font-mono text-[0.66rem] leading-6 min-[380px]:px-4 min-[380px]:text-[0.74rem] sm:px-5 sm:text-[0.85rem] sm:leading-7"
         aria-label="Resumo do perfil em formato de código"
       >
         <code>
@@ -77,8 +121,8 @@ function CodeWindow() {
             remaining -= 1 // quebra de linha
             return (
               <div key={i} className="flex">
-                <span className="mr-5 w-4 shrink-0 select-none text-right text-muted/40">{i + 1}</span>
-                <span className="whitespace-pre">
+                <span className="mr-5 hidden w-4 shrink-0 select-none text-right text-muted/40 sm:inline">{i + 1}</span>
+                <span className="min-w-0 whitespace-pre-wrap break-words">
                   {visible.map((tok, j) => (
                     <span key={j} className={tok.c}>
                       {tok.t}
@@ -118,7 +162,7 @@ export function Hero() {
       <div aria-hidden className="hero-glow pointer-events-none absolute inset-0" />
       <div aria-hidden className="hero-grid pointer-events-none absolute inset-0" />
 
-      <Container className="relative grid items-center gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+      <Container className="relative grid items-center gap-14 lg:gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
         <div>
           <p
             className="rise mb-7 inline-flex items-center gap-2.5 rounded-full border border-line bg-white/[0.03] py-1.5 pl-3 pr-4 text-sm text-muted"
@@ -155,13 +199,16 @@ export function Hero() {
             <a href="#contato" className="btn btn-ghost">
               Entrar em contato
             </a>
-            <div className="ml-1 flex items-center gap-1">
+          </div>
+
+          <div className="rise mt-8 flex flex-wrap items-center gap-x-4 gap-y-2" style={d(500)}>
+            <div className="-ml-2.5 flex items-center">
               <a
                 href="https://github.com/viniscastro"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
-                className="grid h-11 w-11 place-items-center rounded-full text-muted transition-colors hover:bg-white/5 hover:text-fg"
+                className="grid h-10 w-10 place-items-center rounded-full text-muted transition-colors hover:bg-white/5 hover:text-fg"
               >
                 <GitHub className="h-5 w-5" />
               </a>
@@ -170,20 +217,20 @@ export function Hero() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="grid h-11 w-11 place-items-center rounded-full text-muted transition-colors hover:bg-white/5 hover:text-fg"
+                className="grid h-10 w-10 place-items-center rounded-full text-muted transition-colors hover:bg-white/5 hover:text-fg"
               >
                 <LinkedIn className="h-[18px] w-[18px]" />
               </a>
             </div>
+            <span aria-hidden className="h-5 w-px bg-line" />
+            <p className="flex items-center gap-1.5 text-sm text-muted">
+              <MapPin className="h-4 w-4" />
+              Paulista, Pernambuco
+            </p>
           </div>
-
-          <p className="rise mt-8 flex items-center gap-1.5 text-sm text-muted" style={d(500)}>
-            <MapPin className="h-4 w-4" />
-            Paulista, Pernambuco
-          </p>
         </div>
 
-        <div className="rise lg:pl-4" style={d(450)}>
+        <div className="rise" style={d(450)}>
           <CodeWindow />
         </div>
       </Container>
