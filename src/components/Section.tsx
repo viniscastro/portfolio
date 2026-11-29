@@ -12,13 +12,19 @@ interface SectionProps {
 
 export function Section({ id, title, subtitle, alt, children }: SectionProps) {
   return (
-    <section id={id} className={`py-20 ${alt ? 'border-y border-line bg-bg-alt' : ''}`}>
+    <section
+      id={id}
+      className={`relative py-24 md:py-32 ${alt ? 'border-y border-line/70 bg-bg-alt/60' : ''}`}
+    >
       <Container>
-        <Reveal>
-          <h2 className="text-center text-3xl font-extrabold tracking-tight text-fg md:text-4xl">
-            {title}
-          </h2>
-          {subtitle && <p className="mb-12 mt-2 text-center text-muted">{subtitle}</p>}
+        <Reveal className="mb-12 md:mb-16">
+          <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between md:gap-10">
+            <h2 className="text-[clamp(2.25rem,5vw,3.5rem)] font-extrabold leading-none tracking-[-0.03em] text-fg">
+              {title}
+            </h2>
+            {subtitle && <p className="max-w-[26rem] text-muted md:text-right">{subtitle}</p>}
+          </div>
+          <div className="mt-6 h-px bg-gradient-to-r from-accent/60 via-line to-transparent" />
         </Reveal>
         {children}
       </Container>

@@ -7,21 +7,24 @@ export function Skills() {
     <Section
       id="habilidades"
       title="Habilidades"
-      subtitle="Tecnologias e ferramentas com as quais trabalho"
+      subtitle="Tecnologias e práticas que uso no dia a dia dos meus projetos."
       alt
     >
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="divide-y divide-line/70 border-y border-line/70">
         {skillGroups.map((group) => (
-          <Reveal key={group.title} className="h-full">
-            <div className="card h-full p-7">
-              <h3 className="mb-5 font-bold text-accent">{group.title}</h3>
-              <div className="flex flex-wrap gap-2.5">
+          <Reveal key={group.title}>
+            <div className="group grid gap-4 py-7 transition-colors duration-300 md:grid-cols-[16rem_1fr] md:items-center md:gap-10">
+              <h3 className="flex items-center gap-3 text-lg font-bold text-fg">
+                <span className="h-2 w-2 rounded-full bg-line transition-colors duration-300 group-hover:bg-accent" />
+                {group.title}
+              </h3>
+              <ul className="flex flex-wrap gap-2.5">
                 {group.items.map((item) => (
-                  <span key={item} className="skill-tag">
+                  <li key={item} className="skill-tag">
                     {item}
-                  </span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           </Reveal>
         ))}

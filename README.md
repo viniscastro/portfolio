@@ -12,16 +12,16 @@ O **Portfólio Pessoal** é o site de apresentação de Vinícius Silva Castro, 
 
 ## 🧩 Estrutura do Site
 
-O site é organizado em seis seções, acessíveis por navegação fixa no topo (âncora):
+O site é organizado em seis seções, acessíveis por um menu flutuante no topo que destaca a seção atual e mostra o progresso de leitura:
 
 | Seção | Conteúdo |
 | :--- | :--- |
-| **Início (Hero)** | Apresentação com nome, área de atuação e botões de ação. |
-| **Sobre mim** | Bio baseada no perfil acadêmico e profissional. |
-| **Habilidades** | Linguagens, Front-End, Back-End & Dados, IA & Dados, Ferramentas & Ágil e competências pessoais. |
-| **Trajetória** | Linha do tempo com a evolução através dos projetos da graduação. |
-| **Projetos** | Cards com descrição, tecnologias e links para o GitHub. |
-| **Contato** | E-mail, WhatsApp, LinkedIn e GitHub com links diretos. |
+| **Início (Hero)** | Nome, área de atuação, botões de ação e uma janela de editor que "digita" um resumo do perfil em TypeScript. |
+| **Sobre mim** | Bio baseada no currículo e ficha com formação, conclusão prevista, foco, idiomas e localização. |
+| **Habilidades** | Lista em linhas com Linguagens, Front-End, Back-End & Dados, IA & Dados, Ferramentas & Ágil e competências pessoais. |
+| **Trajetória** | Linha do tempo por período, que se preenche conforme a rolagem. |
+| **Projetos** | Cards com contexto, destaques, tecnologias e link para o GitHub; os dois projetos mais recentes aparecem em destaque. |
+| **Contato** | Bloco final com botão de e-mail, cópia do endereço com um clique e links para WhatsApp, LinkedIn e GitHub. |
 
 ### 🗂️ Projetos Exibidos
 
@@ -39,15 +39,16 @@ O site é organizado em seis seções, acessíveis por navegação fixa no topo 
 * **Linguagem:** TypeScript com checagem estática de tipos.
 * **Build:** Vite (desenvolvimento e build de produção).
 * **Estilização:** Tailwind CSS 4 com tema customizado (dark mode).
-* **Interações:** Animações de scroll via IntersectionObserver e menu mobile com estado do React.
+* **Interações:** IntersectionObserver para revelar seções, scroll spy no menu, efeito de digitação no hero, spotlight que segue o cursor e Clipboard API para copiar o e-mail.
 
 ### 🎨 Identidade Visual
 
 * 🌑 **Tema escuro:** fundo `#0d1117`, mantendo o padrão visual do projeto.
 * 💜 **Cor de destaque:** roxo/lilás (`#a855f7`) aplicada em links, botões, tags de habilidades, linha do tempo e elementos interativos.
-* 🔤 **Tipografia:** Inter (weights 400 a 800).
-* ✨ **Efeitos:** animações de hover, sombra de destaque (glow) e revelação de seções ao rolar (scroll reveal).
-* 📱 **Responsividade:** layout adaptável para desktop e mobile, com menu hambúrguer em telas menores.
+* 🔤 **Tipografia:** Bricolage Grotesque nos títulos, Inter no texto e JetBrains Mono na janela de código.
+* ✨ **Efeitos:** botões com gradiente e reflexo no hover, brilho roxo que acompanha o mouse, grade sutil no fundo do hero e revelação de seções ao rolar.
+* ♿ **Acessibilidade:** foco visível na navegação por teclado e animações desativadas para quem usa `prefers-reduced-motion`.
+* 📱 **Responsividade:** layout adaptável para desktop e mobile, com menu em tela cheia em telas menores.
 * 🪄 **Favicon:** gerado em SVG com o logotipo "VC." (texto branco e ponto roxo sobre fundo escuro).
 
 ---
@@ -78,7 +79,8 @@ portfolio/
 │   ├── App.tsx              # Composição das seções
 │   ├── index.css            # Tema, cores e utilitários Tailwind
 │   ├── data.ts              # Dados (habilidades, projetos, contatos)
-│   └── components/          # Componentes (Header, Hero, About, ...)
+│   ├── hooks.ts             # Hooks (scroll spy, reduced motion, spotlight)
+│   └── components/          # Componentes (Header, Hero, About, Icons, ...)
 └── public/
     └── favicon.svg          # Ícone da aba do navegador
 ```
