@@ -2,11 +2,11 @@ import { Reveal } from './Reveal'
 import { Section } from './Section'
 
 const info = [
-  { label: 'Formação', value: 'ADS — IFPE, 5º período' },
+  { label: 'Formação', value: 'ADS, IFPE, 5º período' },
   { label: 'Conclusão prevista', value: 'Julho de 2027' },
   { label: 'Foco', value: 'Desenvolvimento de software e IA aplicada' },
   { label: 'Idiomas', value: 'Inglês básico (Prolinfo/UPE)' },
-  { label: 'Localização', value: 'Paulista – PE, Brasil' },
+  { label: 'Localização', value: 'Paulista, PE, Brasil' },
 ]
 
 export function About() {
@@ -20,7 +20,7 @@ export function About() {
           <div className="max-w-[38rem] space-y-5 leading-relaxed text-muted">
             <p>
               Sou estudante de Análise e Desenvolvimento de Sistemas no IFPE, no 5º período. Desde o
-              1º período desenvolvo projetos em Python, Java, TypeScript e React — de aplicações
+              1º período desenvolvo projetos em Python, Java, TypeScript e React, de aplicações
               desktop a sistemas web full stack, com bancos de dados, APIs e Docker.
             </p>
             <p>

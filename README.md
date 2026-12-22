@@ -25,11 +25,11 @@ O site é organizado em seis seções, acessíveis por um menu flutuante no topo
 
 ### 🗂️ Projetos Exibidos
 
-* 🎮 **GameFinder RAG** — Python, Ollama, ChromaDB, Gradio — [github.com/viniscastro/TEIA](https://github.com/viniscastro/TEIA)
-* 📊 **Gestor Financeiro** — TypeScript, Next.js, PostgreSQL, Prisma — [github.com/viniscastro/gestor-financeiro](https://github.com/viniscastro/gestor-financeiro)
-* 🌐 **Barber Manager** — Python, FastAPI, PostgreSQL, Docker, Nginx, AWS EC2 — [github.com/viniscastro/barber-manager](https://github.com/viniscastro/barber-manager)
-* 💰 **Sistema de Gerenciamento Financeiro** — Java, Swing, SQLite, JFreeChart — [github.com/isjustjefferson/Projeto-LPOO](https://github.com/isjustjefferson/Projeto-LPOO)
-* 💈 **Gerenciador de Barbearia** — Python, CustomTkinter, SQLite — [github.com/viniscastro/Gerenciador-de-Barbearia](https://github.com/viniscastro/Gerenciador-de-Barbearia)
+* 🎮 **GameFinder RAG**: Python, Ollama, ChromaDB, Gradio. [github.com/viniscastro/TEIA](https://github.com/viniscastro/TEIA)
+* 📊 **Gestor Financeiro**: TypeScript, Next.js, PostgreSQL, Prisma. [github.com/viniscastro/gestor-financeiro](https://github.com/viniscastro/gestor-financeiro)
+* 🌐 **Barber Manager**: Python, FastAPI, PostgreSQL, Docker, Nginx, AWS EC2. [github.com/viniscastro/barber-manager](https://github.com/viniscastro/barber-manager)
+* 💰 **Sistema de Gerenciamento Financeiro**: Java, Swing, SQLite, JFreeChart. [github.com/isjustjefferson/Projeto-LPOO](https://github.com/isjustjefferson/Projeto-LPOO)
+* 💈 **Gerenciador de Barbearia**: Python, CustomTkinter, SQLite. [github.com/viniscastro/Gerenciador-de-Barbearia](https://github.com/viniscastro/Gerenciador-de-Barbearia)
 
 ---
 
@@ -89,4 +89,4 @@ portfolio/
 
 ## 👨‍🎓 Autor
 
-* **Vinícius Silva Castro** — Estudante de Análise e Desenvolvimento de Sistemas (IFPE), Desenvolvedor de Software — [LinkedIn](https://www.linkedin.com/in/viniscastro/) · [GitHub](https://github.com/viniscastro)
+* **Vinícius Silva Castro**: Estudante de Análise e Desenvolvimento de Sistemas (IFPE), Desenvolvedor de Software. [LinkedIn](https://www.linkedin.com/in/viniscastro/) · [GitHub](https://github.com/viniscastro)

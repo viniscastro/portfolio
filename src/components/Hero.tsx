@@ -13,7 +13,7 @@ const C = 'text-muted' // pontuação
 const head: Token[][] = [
   [{ t: 'const ', c: K }, { t: 'vinicius', c: P }, { t: ' = {', c: C }],
   [{ t: '  cargo', c: P }, { t: ': ', c: C }, { t: "'Desenvolvedor de Software'", c: S }, { t: ',', c: C }],
-  [{ t: '  formacao', c: P }, { t: ': ', c: C }, { t: "'ADS — IFPE, 5º período'", c: S }, { t: ',', c: C }],
+  [{ t: '  formacao', c: P }, { t: ': ', c: C }, { t: "'ADS, IFPE, 5º período'", c: S }, { t: ',', c: C }],
 ]
 
 const interesse: Token[] = [
@@ -187,7 +187,7 @@ export function Hero() {
 
           <p className="rise mb-9 max-w-[34rem] text-base leading-relaxed text-muted md:text-lg" style={d(300)}>
             Estudante de Análise e Desenvolvimento de Sistemas no IFPE, transformando problemas do
-            dia a dia em soluções simples e úteis — de aplicações desktop a sistemas web full stack
+            dia a dia em soluções simples e úteis, de aplicações desktop a sistemas web full stack
             e projetos com IA.
           </p>
 
