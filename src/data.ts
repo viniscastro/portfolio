@@ -59,12 +59,12 @@ export const timeline: TimelineItem[] = [
   },
   {
     title: 'Sistema de Gerenciamento Financeiro',
-    meta: '2º período · em grupo (6 a 7 pessoas) · Java, Swing, SQLite',
+    meta: '2º período · em grupo (7 pessoas) · Java, Swing, SQLite',
     text: 'Aplicação em equipe com POO, Scrum e Git: controle de receitas, despesas e metas, com gráficos e envio de e-mails.',
   },
   {
     title: 'Barber Manager',
-    meta: '3º período · em dupla · FastAPI, PostgreSQL, Docker, AWS EC2',
+    meta: '4º período · em dupla · FastAPI, PostgreSQL, Docker, AWS EC2',
     text: 'Evolução do gerenciador para a web, com arquitetura de microsserviços. Atuei no frontend, na integração de APIs e em UI/UX.',
   },
   {
@@ -74,8 +74,13 @@ export const timeline: TimelineItem[] = [
   },
   {
     title: 'GameFinder RAG',
-    meta: '5º período · em dupla · Python, Ollama, ChromaDB',
-    text: 'Projeto da disciplina TEIA (IFPE): recomendador de jogos da Steam com LLM e RAG, explorando IA aplicada ao desenvolvimento.',
+    meta: '5º período · em dupla · Python, Ollama, ChromaDB, Gradio',
+    text: 'Projeto da disciplina TEIA (IFPE): recomendador de jogos da Steam com LLM e RAG, que evoluiu para um agente com ferramentas, memória e confirmação humana.',
+  },
+  {
+    title: 'Gestão de Chamados de Manutenção',
+    meta: '5º período · em grupo (7 pessoas) · NestJS, React, PostgreSQL, Docker',
+    text: 'Sistema de gestão predial que acompanha a manutenção de condomínios, da abertura do chamado à aprovação das despesas.',
   },
 ]
 
@@ -84,14 +89,28 @@ export const projects: Project[] = [
     title: 'GameFinder RAG',
     badge: 'IA',
     context: '5º período · em dupla',
-    text: 'Recomenda jogos da Steam a partir de pedidos em linguagem natural, usando LLM e RAG com busca semântica sobre um dataset público da Steam.',
+    text: 'Recomendador de jogos da Steam a partir de pedidos em linguagem natural, com LLM e RAG sobre busca semântica. Na segunda etapa, virou um agente que decide quais ferramentas usar, lembra da conversa e pede confirmação humana antes de gravar wishlists e relatórios.',
     highlights: [
       'Extrai filtros do pedido com LLM (preço, plataforma, modo e ano)',
-      'Recomenda 5 jogos com justificativas e validação contra alucinações',
-      'Interface em Gradio e benchmark hit@5 com e sem RAG',
+      'Recomenda jogos com justificativas e validação contra alucinações',
+      'Agente com laço ReAct, ferramentas, memória e trajetória registrada',
+      'Interface em Gradio com mapa vetorial UMAP e comparação com e sem RAG',
     ],
-    tech: ['Python', 'Ollama', 'ChromaDB', 'Gradio', 'pandas', 'scikit-learn', 'Plotly', 'UMAP'],
+    tech: ['Python', 'Ollama', 'ChromaDB', 'Gradio', 'Pydantic', 'pandas', 'scikit-learn', 'Plotly', 'UMAP'],
     url: 'https://github.com/viniscastro/TEIA',
+  },
+  {
+    title: 'Gestão de Chamados de Manutenção',
+    badge: 'Full Stack',
+    context: '5º período · em grupo',
+    text: 'Plataforma web de gestão predial para acompanhar a manutenção de condomínios. Moradores abrem chamados, síndicos fazem a triagem e prestadores documentam o atendimento, com histórico de movimentações e aprovação de despesas.',
+    highlights: [
+      'Perfis de acesso (condômino, prestador, síndico e administrador) com controle por rota',
+      'Fluxo completo do chamado, com candidatura de prestadores e despesas com anexos',
+      'Testes de API e E2E, banco PostgreSQL e demo publicada',
+    ],
+    tech: ['TypeScript', 'React', 'NestJS', 'PostgreSQL', 'TypeORM', 'Tailwind CSS', 'Zod', 'Docker', 'Python'],
+    url: 'https://github.com/isjustjefferson/Projeto-Desenvolvimento-Web',
   },
   {
     title: 'Gestor Financeiro',
@@ -109,7 +128,7 @@ export const projects: Project[] = [
   {
     title: 'Barber Manager',
     badge: 'Web',
-    context: '3º período · em dupla',
+    context: '4º período · em dupla',
     text: 'Sistema web de gestão para barbearias: cadastro de clientes com validação de WhatsApp, catálogo de serviços e agenda com validação de horários e status.',
     highlights: [
       '3 microsserviços com banco por serviço e Nginx como API Gateway',
@@ -124,7 +143,7 @@ export const projects: Project[] = [
     badge: 'Desktop',
     context: '2º período · em grupo',
     text: 'Controle de receitas, despesas e metas, com gráficos para acompanhar os resultados e envio de e-mails.',
-    highlights: ['POO, Scrum e Git em equipe de 6 a 7 pessoas'],
+    highlights: ['POO, Scrum e Git em equipe'],
     tech: ['Java', 'Swing', 'SQLite', 'JFreeChart', 'Jakarta Mail'],
     url: 'https://github.com/isjustjefferson/Projeto-LPOO',
   },

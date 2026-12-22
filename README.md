@@ -25,7 +25,8 @@ O site é organizado em seis seções, acessíveis por um menu flutuante no topo
 
 ### 🗂️ Projetos Exibidos
 
-* 🎮 **GameFinder RAG**: Python, Ollama, ChromaDB, Gradio. [github.com/viniscastro/TEIA](https://github.com/viniscastro/TEIA)
+* 🎮 **GameFinder RAG**: Python, Ollama, ChromaDB, Gradio, Pydantic. [github.com/viniscastro/TEIA](https://github.com/viniscastro/TEIA)
+* 🏢 **Gestão de Chamados de Manutenção**: TypeScript, React, NestJS, PostgreSQL, Docker. [github.com/isjustjefferson/Projeto-Desenvolvimento-Web](https://github.com/isjustjefferson/Projeto-Desenvolvimento-Web)
 * 📊 **Gestor Financeiro**: TypeScript, Next.js, PostgreSQL, Prisma. [github.com/viniscastro/gestor-financeiro](https://github.com/viniscastro/gestor-financeiro)
 * 🌐 **Barber Manager**: Python, FastAPI, PostgreSQL, Docker, Nginx, AWS EC2. [github.com/viniscastro/barber-manager](https://github.com/viniscastro/barber-manager)
 * 💰 **Sistema de Gerenciamento Financeiro**: Java, Swing, SQLite, JFreeChart. [github.com/isjustjefferson/Projeto-LPOO](https://github.com/isjustjefferson/Projeto-LPOO)
